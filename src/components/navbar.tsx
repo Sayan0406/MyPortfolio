@@ -3,7 +3,7 @@ import { ColorModeButton, useColorMode } from '@/components/ui/color-mode'
 import { siteConfig } from '@/libs/configs/site.config'
 import { Box, Button, Flex, HStack, Link, Stack } from '@chakra-ui/react'
 import { useState } from 'react'
-import { IoBriefcaseOutline, IoHomeOutline, IoMailOpenOutline, IoMenu } from 'react-icons/io5'
+import { IoBriefcaseOutline, IoHomeOutline, IoMailOpenOutline, IoMenu, IoCreateOutline } from 'react-icons/io5'
 import { PiProjectorScreen } from 'react-icons/pi'
 import { RxCross2 } from 'react-icons/rx'
 import { Avatar } from './ui/avatar'
@@ -19,6 +19,7 @@ export default function Navbar() {
   return (
     <MyContainer zIndex={1} position={'sticky'} top={3}>
       <Box mb={10} borderWidth="1px" borderColor="gray.subtel" borderRadius="md" bg="bg">
+        
         <Flex
           justifyContent={{
             base: 'space-between',
@@ -38,11 +39,11 @@ export default function Navbar() {
             >
               <Link
                 fontWeight={'bold'}
-                href={siteConfig.social.twitterHref}
+                href={siteConfig.social.linkedinHref}
                 _focus={{ outline: 'none', boxShadow: 'none' }}
                 _hover={{ textDecoration: 'none' }}
               >
-                @{siteConfig.social.twitterHandle}
+                {siteConfig.social.linkedinHandle}
               </Link>
             </Button>
           </HStack>
@@ -55,11 +56,11 @@ export default function Navbar() {
           >
             <Link
               fontWeight={'bold'}
-              href={siteConfig.social.twitterHref}
+              href={siteConfig.social.linkedinHref}
               _focus={{ outline: 'none', boxShadow: 'none' }}
               _hover={{ textDecoration: 'none' }}
             >
-              @{siteConfig.social.twitterHandle}
+              {siteConfig.social.linkedinHandle}
             </Link>
           </Button>
           <HStack gap={4} hideBelow={'md'}>
@@ -121,7 +122,9 @@ export default function Navbar() {
           </Box>
         )}
       </Box>
+      
     </MyContainer>
+    
   )
 }
 type NavLink = {
@@ -145,6 +148,7 @@ const navitems: NavLink[] = [
     icon: <IoBriefcaseOutline />,
     href: '#work',
   },
+  
   {
     label: 'Contact',
     icon: <IoMailOpenOutline />,

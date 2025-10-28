@@ -6,23 +6,28 @@ export type Projects = {
 
 export const projectsData: Projects[] = [
   {
-    title: 'Task Manager App',
+    title: 'Plant Disease Detection',
     description:
-      'A simple task management application to create, update, and delete tasks with a clean UI.',
-    href: '#',
+      'A machine learning project that identifies plant diseases from images using a trained model.',
+    href: 'http://github.com/Sayan0406/Plant_disease_detection-',
   },
   {
-    title: 'E-Commerce Platform',
+    title: 'GlobalTranslate AI API (Real-Time Translation Service)',
     description:
-      'A full-stack e-commerce platform with product listings, cart functionality, and payment integration.',
-    href: '#',
+      'A real-time translation service that translates text between multiple languages using AI models.',
+      href: 'https://github.com/Sayan0406/pyTranslator',
   },
   {
-    title: 'Weather Forecast App',
+    title: 'Text to code image generator',
     description:
-      'A web app that provides real-time weather updates based on location using an external API.',
-    href: '#',
+      'A web application that generates code snippets from text descriptions using AI.',
+    href: 'https://github.com/Sayan0406/next',
   },
+  {
+    title: 'Advanced Mask Manager',
+    description:
+      'A web application that helps users manage and organize their masks effectively.',
+    href: 'https://sayan0406.github.io/Advanced_Task_Manager/',}, 
   {
     title: 'Portfolio Website',
     description:

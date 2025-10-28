@@ -29,6 +29,7 @@ import {
   FaAws,
   FaCss3,
   FaDocker,
+  FaFigma,
   FaGitAlt,
   FaGithub,
   FaHtml5,
@@ -36,6 +37,7 @@ import {
   FaNodeJs,
   FaPython,
   FaReact,
+  FaRegNewspaper,
 } from 'react-icons/fa'
 import { FaRegCalendarDays, FaXTwitter } from 'react-icons/fa6'
 import { IoMdCheckmarkCircleOutline } from 'react-icons/io'
@@ -47,7 +49,7 @@ export default function Home() {
   return (
     <>
       <title>{siteConfig.profile.name}</title>
-      <meta name="description" content={siteConfig.profile.about} />
+      <meta name="description" content={siteConfig.profile.about.join(' ')} />
       <meta name="keywords" content={siteConfig.profile.keywords.join(',')} />
       <Flex
         gap={4}
@@ -76,6 +78,7 @@ export default function Home() {
 }
 
 const About = () => {
+  
   const socials: {
     Icon: IconType
     href: string
@@ -86,11 +89,11 @@ const About = () => {
       href: siteConfig.social.githubHref,
       title: 'Github',
     },
-    {
-      Icon: FaXTwitter,
-      href: siteConfig.social.twitterHref,
-      title: 'Twitter',
-    },
+    // {
+    //   Icon: FaXTwitter,
+    //   href: siteConfig.social.twitterHref,
+    //   title: 'Twitter',
+    // },
     {
       Icon: FaLinkedin,
       href: siteConfig.social.linkedinHref,
@@ -112,7 +115,7 @@ const About = () => {
         {siteConfig.profile.name}
       </Heading>
       <Text fontSize={'sm'} color={'brand.secondary'}>
-        {siteConfig.profile.about}
+        {siteConfig.profile.about.join(' ')}
       </Text>
       <Center>
         {socials.map((item) => (
@@ -142,9 +145,29 @@ const About = () => {
             </Text>
           </Flex>
         </Flex>
-        <Button borderRadius={'md'}>
+        <Button
+          borderRadius={'md'}
+          onClick={() => {
+            window.location.href = `mailto:${siteConfig.contact.email}?subject=Hiring Inquiry&body=Hi ${siteConfig.profile.name},%0D%0A%0D%0AI am interested in hiring you for a project/opportunity.%0D%0A%0D%0ABest regards,%0D%0A`;
+          }}
+        >
           <IoMdCheckmarkCircleOutline />
           Hire me
+        </Button>
+
+        <Button
+          borderRadius={'md'}
+          onClick={() => {
+            // opens the provided Google Drive link in a new tab
+            window.open(
+              'https://drive.google.com/file/d/1H77oNNPnJcYhqWeZ5u4jZgCi0jZNF1D1/view?usp=sharing',
+              '_blank',
+              'noopener,noreferrer'
+            )
+          }}
+        >
+          <FaRegNewspaper/>
+          Download CV
         </Button>
       </Flex>
     </Stack>
@@ -153,26 +176,28 @@ const About = () => {
 
 const TechStack = () => {
   const items = [
-    { name: 'TypeScript', badge: <BiLogoTypescript /> },
-    { name: 'JavaScript', badge: <IoLogoJavascript /> },
+    // { name: 'TypeScript', badge: <BiLogoTypescript /> },
+    // { name: 'JavaScript', badge: <IoLogoJavascript /> },
     { name: 'React', badge: <FaReact /> },
     { name: 'Next', badge: <RiNextjsFill /> },
     { name: 'Tailwind', badge: <BiLogoTailwindCss /> },
-    { name: 'Redux', badge: <BiLogoRedux /> },
-    { name: 'Flask', badge: <BiLogoFlask /> },
+    // { name: 'Redux', badge: <BiLogoRedux /> },
+    // { name: 'Flask', badge: <BiLogoFlask /> },
     { name: 'HTML5', badge: <FaHtml5 /> },
     { name: 'CSS3', badge: <FaCss3 /> },
     { name: 'Node', badge: <FaNodeJs /> },
-    { name: 'Express', badge: <SiExpress /> },
+    // { name: 'Express', badge: <SiExpress /> },
     { name: 'Python', badge: <FaPython /> },
     { name: 'MongoDB', badge: <BiLogoMongodb /> },
-    { name: 'AWS', badge: <FaAws /> },
+    // { name: 'AWS', badge: <FaAws /> },
     { name: 'OpenAI', badge: <AiOutlineOpenAI /> },
-    { name: 'Firebase', badge: <BiLogoFirebase /> },
+    // { name: 'Firebase', badge: <BiLogoFirebase /> },
     { name: 'Git', badge: <FaGitAlt /> },
-    { name: 'Docker', badge: <FaDocker /> },
-    { name: 'Prisma', badge: <SiPrisma /> },
-    { name: 'MUI', badge: <SiMui /> },
+    { name: 'GitHub', badge: <FaGithub /> },
+    { name: 'Figma', badge: <FaFigma /> },
+    // { name: 'Docker', badge: <FaDocker /> },
+    // { name: 'Prisma', badge: <SiPrisma /> },
+    // { name: 'MUI', badge: <SiMui /> },
   ]
 
   return (
@@ -260,12 +285,12 @@ const Work = () => {
                 <Heading as="h3" fontSize="lg" color={'brand'} fontWeight="bold" textAlign="start">
                   {work.company}
                 </Heading>
-                <HStack borderWidth={'1px'} p={2} borderRadius={'lg'} borderColor={'gray.subtel'}>
+                {/* <HStack borderWidth={'1px'} p={2} borderRadius={'lg'} borderColor={'gray.subtel'}>
                   <FaRegCalendarDays size={14} />
                   <Text fontSize={'xs'} color={'brand'}>
                     {work.fromDate} - {work.toDate}
                   </Text>
-                </HStack>
+                </HStack> */}
               </Flex>
               <Stack
                 fontSize={'sm'}
